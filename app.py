@@ -114,7 +114,7 @@ with tabs[0]:
     fig = px.bar(d, x=col, y="Model", orientation="h", color="Family", color_discrete_map=FAMILY_COLORS,
                  category_orders={"Model": d["Model"].tolist()}, text=d[col].map(lambda v: f"{v:.2f}%"),
                  hover_data={"Test MAPE": ":.2f", "Pre-COVID MAPE": ":.2f", "COVID MAPE": ":.2f", "Test MAE": ":.1f", col: False})
-    fig.update_layout(height=470, yaxis=dict(autorange="reversed", title=None), xaxis_title="MAPE (%) — lower is better",
+    fig.update_layout(height=470, yaxis=dict(title=None), xaxis_title="MAPE (%) — lower is better",
                       legend_title=None, legend=dict(orientation="h", y=1.08), margin=dict(l=10, r=30, t=30, b=10))
     fig.update_traces(textposition="outside", cliponaxis=False)
     st.plotly_chart(fig, width="stretch")
