@@ -95,14 +95,13 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Best model, full test year", f"{best_full['Test MAPE']:.2f}%", help="MAPE, Jul 2019 – Jun 2020")
 c1.caption(best_full["Model"])
 c2.metric("Best before the lockdown", f"{best_pre['Pre-COVID MAPE']:.2f}%",
-          delta=f"−{cut_cl:.0f}% vs best classical", delta_color="inverse")
+          delta=f"-{cut_cl:.0f}% vs best classical model", delta_color="inverse")
 c2.caption(best_pre["Model"])
 c3.metric("Operator forecast, before lockdown", f"{operator['Pre-COVID MAPE']:.2f}%",
-          delta=f"deep models −{cut_op:.0f}%", delta_color="inverse")
+          delta=f"-{cut_op:.0f}% with {best_pre['Model']}", delta_color="inverse")
 c3.caption("CND week-ahead pre-dispatch")
-c4.metric("Deep models during lockdown", f"{deep['COVID MAPE'].min():.2f}–{deep['COVID MAPE'].max():.2f}%",
-          delta=f"Ridge {ridge['COVID MAPE']:.2f}%", delta_color="off")
-c4.caption("15 Mar – 27 Jun 2020")
+c4.metric("Deep models during lockdown", f"{deep['COVID MAPE'].min():.2f}–{deep['COVID MAPE'].max():.2f}%")
+c4.caption(f"Ridge holds at {ridge['COVID MAPE']:.2f}% · 15 Mar – 27 Jun 2020")
 
 tabs = st.tabs(["Model comparison", "Forecast explorer", "Error patterns", "Inside the models",
                 "Uncertainty & significance", "Report figures", "About"])
@@ -113,7 +112,7 @@ with tabs[0]:
     col = PERIODS[period]
     d = res.sort_values(col)
     fig = px.bar(d, x=col, y="Model", orientation="h", color="Family", color_discrete_map=FAMILY_COLORS,
-                 text=d[col].map(lambda v: f"{v:.2f}%"),
+                 category_orders={"Model": d["Model"].tolist()}, text=d[col].map(lambda v: f"{v:.2f}%"),
                  hover_data={"Test MAPE": ":.2f", "Pre-COVID MAPE": ":.2f", "COVID MAPE": ":.2f", "Test MAE": ":.1f", col: False})
     fig.update_layout(height=470, yaxis=dict(autorange="reversed", title=None), xaxis_title="MAPE (%) — lower is better",
                       legend_title=None, legend=dict(orientation="h", y=1.08), margin=dict(l=10, r=30, t=30, b=10))

@@ -6,7 +6,7 @@ The project is **one self-contained Google Colab notebook**, already executed on
 
 **[`colab/Panama_STLF_Deep_Learning.ipynb`](colab/Panama_STLF_Deep_Learning.ipynb)** (report, code, figures and results)
 
-**Interactive dashboard:** <https://claude.ai/artifact/NSKeQXRvyJbSGSWTDsg2HC>. It shows model comparison by period, a week-by-week forecast explorer, monthly and hourly error, ablation, training curves, prediction intervals and significance tests. It is private until shared from its Share menu.
+**Interactive dashboard (Streamlit):** <https://panama-load-forecasting.streamlit.app>. It shows model comparison by period, a week-by-week forecast explorer, monthly and hourly error, ablation, training curves, prediction intervals, significance tests and all report figures. The source is [`app.py`](app.py). To run it locally, use `pip install -r requirements.txt` and then `streamlit run app.py`.
 
 All exported results from that run are in **[`results/`](results/)**: 17 figures, 5 tables (CSV + LaTeX), the day-ahead test predictions, and 18 trained model checkpoints.
 
@@ -63,6 +63,7 @@ All exported results from that run are in **[`results/`](results/)**: 17 figures
 ```
 ADL Project/
 ├── colab/Panama_STLF_Deep_Learning.ipynb   ← the project (executed, with outputs)
+├── app.py, requirements.txt                ← Streamlit dashboard (deployed on Streamlit Cloud)
 ├── results/                                ← exported outputs of the GPU run
 │   ├── figures/        17 PNG figures (fig01 … fig14)
 │   ├── tables/         table1 … table5 (.csv and .tex for LaTeX reports)
