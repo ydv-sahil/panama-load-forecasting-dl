@@ -1,0 +1,17 @@
+\begin{tabular}{llll}
+\toprule
+ & DM statistic & p-value & verdict (5\%) \\
+\midrule
+Seasonal naive (24h) & 2.039 & 0.041 & worse than ref \\
+Seasonal naive (168h) & 1.504 & 0.133 & no significant difference \\
+Ridge & -4.808 & 0.000 & better than ref \\
+XGBoost & -4.154 & 0.000 & better than ref \\
+MLP & -4.056 & 0.000 & better than ref \\
+LSTM & -1.315 & 0.189 & no significant difference \\
+GRU & 1.761 & 0.078 & no significant difference \\
+TCN & -6.038 & 0.000 & better than ref \\
+Transformer & -3.067 & 0.002 & better than ref \\
+DL ensemble & -6.916 & 0.000 & better than ref \\
+Pre-dispatch (CND) & -0.385 & 0.700 & no significant difference \\
+\bottomrule
+\end{tabular}

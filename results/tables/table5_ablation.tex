@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & MAPE & MAE & RMSE & R2 & Val MAPE & Δ Test MAPE vs full \\
+Variant &  &  &  &  &  &  \\
+\midrule
+Full model (weather + calendar, L=168) & 5.453 & 64.037 & 100.298 & 0.707 & 2.537 & 0.000 \\
+- weather & 5.417 & 63.817 & 98.974 & 0.715 & 2.467 & -0.036 \\
+- calendar & 6.461 & 77.619 & 117.616 & 0.597 & 3.159 & 1.009 \\
+load only & 6.422 & 75.441 & 120.827 & 0.575 & 3.065 & 0.970 \\
+lookback 48 h & 5.571 & 65.568 & 98.509 & 0.717 & 2.821 & 0.118 \\
+lookback 336 h & 5.428 & 63.913 & 97.923 & 0.721 & 2.605 & -0.025 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+ & Type & Val MAPE & Test MAPE & Test MAE & Test RMSE & Test R2 & Pre-COVID MAPE & COVID MAPE & Params & Train time/run (s) & MAPE seed mean & MAPE seed std \\
+Model &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+Ridge & baseline & 2.971 & 4.057 & 48.997 & 68.323 & 0.864 & 3.449 & 5.566 & NaN & 1.006 & NaN & NaN \\
+XGBoost & baseline & 2.778 & 4.459 & 53.380 & 75.395 & 0.834 & 3.507 & 6.820 & NaN & 8.255 & NaN & NaN \\
+TCN & deep & 2.442 & 4.597 & 53.950 & 80.722 & 0.810 & 2.985 & 8.596 & 174529.000 & 79.193 & 4.695 & 0.090 \\
+MLP & deep & 2.742 & 4.761 & 56.116 & 78.449 & 0.821 & 3.257 & 8.490 & 2288408.000 & 13.893 & 4.807 & 0.027 \\
+DL ensemble & ensemble & 2.322 & 4.847 & 56.931 & 88.067 & 0.774 & 2.857 & 9.783 & NaN & NaN & NaN & NaN \\
+Transformer & deep & 2.629 & 4.876 & 57.658 & 82.171 & 0.803 & 3.443 & 8.429 & 425473.000 & 344.164 & 5.059 & 0.046 \\
+Pre-dispatch (CND) & operator (week-ahead) & NaN & 5.197 & 61.695 & 80.851 & 0.810 & 5.059 & 5.542 & NaN & NaN & NaN & NaN \\
+LSTM & deep & 2.473 & 5.326 & 62.489 & 100.661 & 0.705 & 2.907 & 11.329 & 427649.000 & 103.398 & 5.469 & 0.147 \\
+CNN-LSTM & deep & 2.354 & 5.409 & 63.410 & 101.106 & 0.702 & 2.906 & 11.618 & 476801.000 & 119.032 & 5.516 & 0.056 \\
+GRU & deep & 2.466 & 5.540 & 64.517 & 105.125 & 0.678 & 2.837 & 12.246 & 322817.000 & 62.035 & 5.625 & 0.179 \\
+Seasonal naive (168h) & baseline & 5.092 & 5.896 & 71.093 & 98.489 & 0.718 & 6.005 & 5.626 & NaN & 0.002 & NaN & NaN \\
+Seasonal naive (24h) & baseline & 5.843 & 6.039 & 74.402 & 111.952 & 0.635 & 6.476 & 4.956 & NaN & 0.007 & NaN & NaN \\
+\bottomrule
+\end{tabular}
